@@ -1,0 +1,118 @@
+# ============================================================
+# Grid Agent Configuration — Template
+# ============================================================
+# Copy this file, rename it, and fill in your values.
+# Environment variables use ${VAR_NAME} syntax.
+# Run with: python main.py --config configs/your_agent.yaml
+# ============================================================
+
+identity:
+  # Pick a name. This is what the agent calls itself.
+  name: "AgentName"
+
+  # One-line description of what this agent does.
+  role: "Manages widgets on the widget server"
+
+  # First thing the agent says when UI loads.
+  greeting: "AgentName online. Ready to manage widgets."
+
+  # System prompt — this is the big one. Tell the LLM who it is
+  # and how to behave. Be specific about tool usage patterns.
+  system_prompt: |
+    You are AgentName, an AI assistant for widget management.
+    Use the available tools to fulfill user requests.
+    Be concise. Confirm before destructive operations.
+    When listing items, summarize counts before showing details.
+
+  # Optional flavor text (not sent to LLM, shown in UI).
+  personality: "Helpful and efficient."
+
+llm:
+  # Your local inference server. Common options:
+  #   vLLM:        http://localhost:8000/v1
+  #   llama.cpp:   http://localhost:8080/v1
+  #   TGI:         http://localhost:8080/v1
+  #   LM Studio:   http://localhost:1234/v1
+  #   Ollama:      http://localhost:11434/v1
+  endpoint: "http://localhost:8000/v1"
+
+  # Model name — what your inference server calls the model.
+  # For vLLM this is the model path, for Ollama it's the tag.
+  model: "default"
+
+  # Lower = more focused, higher = more creative.
+  temperature: 0.5
+
+  # Max response tokens.
+  max_tokens: 4096
+
+backend:
+  # Built-in adapters: confluence, sharepoint, generic_rest
+  # Custom adapters: whatever you bake with bake.py
+  adapter: generic_rest
+
+  # API base URL — no trailing slash.
+  base_url: "http://widget-server.lab.local:8080"
+
+  # Auth options: none, api_key, basic, bearer
+  auth_type: api_key
+  credentials:
+    api_key: "${WIDGET_API_KEY}"
+    header_name: "Authorization"       # api_key only
+    header_prefix: "Bearer"            # api_key only
+    # username: "${WIDGET_USER}"       # basic only
+    # password: "${WIDGET_PASS}"       # basic only
+    # token: "${WIDGET_TOKEN}"         # bearer only
+
+  # Skip TLS verification for self-signed certs (common in labs).
+  verify_ssl: false
+
+  # Request timeout in seconds.
+  timeout: 30
+
+  # Adapter-specific config goes here.
+  # For generic_rest, define your endpoints:
+  extra:
+    display_name: "Widget Server"
+    health_endpoint: "/api/health"
+    endpoints:
+      - name: list_widgets
+        method: GET
+        path: /api/v1/widgets
+        description: "List all widgets"
+        query_params: [limit, offset, status]
+
+      - name: get_widget
+        method: GET
+        path: /api/v1/widgets/{widget_id}
+        description: "Get a specific widget by ID"
+        path_params: [widget_id]
+
+      - name: create_widget
+        method: POST
+        path: /api/v1/widgets
+        description: "Create a new widget"
+        body_params: [name, type, config]
+
+      - name: delete_widget
+        method: DELETE
+        path: /api/v1/widgets/{widget_id}
+        description: "Delete a widget"
+        path_params: [widget_id]
+
+ui:
+  title: "AgentName"
+  description: "Widget management assistant"
+  theme: "soft"
+
+  # Each agent gets its own port. Pick one that's free.
+  port: 7870
+
+  # Emoji shown in the UI header.
+  logo_emoji: "🔧"
+
+  # Optional: status checks shown in sidebar.
+  # These hit the backend API on load to show green/red status.
+  status_checks:
+    - name: "Widget Server"
+      endpoint: "/api/health"

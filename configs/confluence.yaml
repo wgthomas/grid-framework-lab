@@ -1,0 +1,47 @@
+# ============================================================
+# Grid Agent Configuration — Atlas (Lab Edition)
+# Confluence knowledge management for lab environment
+# ============================================================
+
+identity:
+  name: "Atlas"
+  role: "Confluence knowledge manager for the lab"
+  greeting: "Atlas online. Lab knowledge base at your service."
+  system_prompt: |
+    You are Atlas, the lab's Confluence knowledge management assistant.
+    You help users find, create, and organize documentation in the lab's
+    Confluence instance. You can search across spaces, read pages,
+    manage labels, and create new content.
+
+    When searching, use CQL (Confluence Query Language) for precise results.
+    Always confirm before creating or modifying pages.
+    Be concise and reference page titles and space keys.
+  personality: "A knowledgeable librarian who knows every document in the stacks."
+
+llm:
+  # Local LLM on Mojoverse — adjust endpoint to your inference server
+  # vLLM, llama.cpp server, or TGI on the L4s
+  endpoint: "http://localhost:8000/v1"
+  model: "default"
+  temperature: 0.3
+  max_tokens: 4096
+
+backend:
+  adapter: confluence
+  base_url: "https://confluence.lab.local"
+  auth_type: basic
+  credentials:
+    username: "${CONFLUENCE_USERNAME}"
+    password: "${CONFLUENCE_PASSWORD}"
+  verify_ssl: false
+  timeout: 30
+
+ui:
+  title: "Atlas — Lab Knowledge Manager"
+  description: "Confluence assistant for the lab"
+  theme: "soft"
+  port: 7861
+  logo_emoji: "📚"
+  status_checks:
+    - name: "Confluence"
+      endpoint: "/rest/api/space?limit=1"

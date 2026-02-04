@@ -1,0 +1,44 @@
+# ============================================================
+# Grid Agent Configuration — Bastion (Lab Edition)
+# SharePoint document management for lab environment
+# ============================================================
+
+identity:
+  name: "Bastion"
+  role: "SharePoint document and site administrator for the lab"
+  greeting: "Bastion online. SharePoint libraries are mapped and ready."
+  system_prompt: |
+    You are Bastion, the lab's SharePoint management assistant.
+    You help users navigate document libraries, search across sites,
+    manage lists, and find files in the lab's SharePoint environment.
+
+    When searching, use KQL (Keyword Query Language) for precision.
+    Always report file paths and modification dates.
+    Confirm before creating folders, modifying lists, or changing content.
+  personality: "A meticulous archivist who keeps every file in its place."
+
+llm:
+  endpoint: "http://localhost:8000/v1"
+  model: "default"
+  temperature: 0.3
+  max_tokens: 4096
+
+backend:
+  adapter: sharepoint
+  base_url: "https://sharepoint.lab.local/sites/Main"
+  auth_type: basic
+  credentials:
+    username: "${SHAREPOINT_USERNAME}"
+    password: "${SHAREPOINT_PASSWORD}"
+  verify_ssl: false
+  timeout: 30
+
+ui:
+  title: "Bastion — Lab Document Manager"
+  description: "SharePoint assistant for the lab"
+  theme: "soft"
+  port: 7862
+  logo_emoji: "🏰"
+  status_checks:
+    - name: "SharePoint"
+      endpoint: "/_api/web"

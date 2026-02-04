@@ -1,0 +1,54 @@
+# ============================================================
+# Grid Framework Lab — Docker Compose
+# ============================================================
+# Run all agents:  docker compose up
+# Run one agent:   docker compose up atlas
+# ============================================================
+
+services:
+
+  # ── Atlas: Confluence Knowledge Manager ──
+  atlas:
+    build: .
+    container_name: grid-atlas-lab
+    environment:
+      GRID_CONFIG: configs/confluence.yaml
+      CONFLUENCE_USERNAME: ${CONFLUENCE_USERNAME}
+      CONFLUENCE_PASSWORD: ${CONFLUENCE_PASSWORD}
+      GRID_LLM_ENDPOINT: ${LLM_ENDPOINT:-http://host.docker.internal:8000/v1}
+    ports:
+      - "7861:7861"
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # ── Bastion: SharePoint Document Manager ──
+  bastion:
+    build: .
+    container_name: grid-bastion-lab
+    environment:
+      GRID_CONFIG: configs/sharepoint.yaml
+      SHAREPOINT_USERNAME: ${SHAREPOINT_USERNAME}
+      SHAREPOINT_PASSWORD: ${SHAREPOINT_PASSWORD}
+      GRID_LLM_ENDPOINT: ${LLM_ENDPOINT:-http://host.docker.internal:8000/v1}
+    ports:
+      - "7862:7862"
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # ── Custom: Add your baked agents below ──
+  # Uncomment and configure after running bake.py
+  #
+  # custom_agent:
+  #   build: .
+  #   container_name: grid-custom-lab
+  #   environment:
+  #     GRID_CONFIG: configs/your_agent.yaml
+  #     YOUR_API_KEY: ${YOUR_API_KEY}
+  #     GRID_LLM_ENDPOINT: ${LLM_ENDPOINT:-http://host.docker.internal:8000/v1}
+  #   ports:
+  #     - "7870:7870"
+  #   restart: unless-stopped
+  #   extra_hosts:
+  #     - "host.docker.internal:host-gateway"
