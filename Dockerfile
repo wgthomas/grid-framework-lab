@@ -7,7 +7,7 @@
 
 FROM python:3.12-slim
 
-LABEL maintainer="Wylvek"
+LABEL maintainer="wgthomas"
 LABEL description="Grid Framework Lab Edition — offline agent factory"
 
 WORKDIR /app

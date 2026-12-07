@@ -19,8 +19,8 @@ identity:
   personality: "A knowledgeable librarian who knows every document in the stacks."
 
 llm:
-  # Local LLM on Mojoverse — adjust endpoint to your inference server
-  # vLLM, llama.cpp server, or TGI on the L4s
+  # Local LLM — adjust endpoint to your inference server
+  # vLLM, llama.cpp server, or TGI
   endpoint: "http://localhost:8000/v1"
   model: "default"
   temperature: 0.3

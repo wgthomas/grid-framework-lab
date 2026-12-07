@@ -2,7 +2,7 @@
 # ============================================================
 # Grid Framework Lab — Offline Package Prep
 # ============================================================
-# Run this on Cybertron (or any internet-connected machine)
+# Run this on any internet-connected machine
 # to download all Python wheels for air-gapped deployment.
 #
 # Usage:
@@ -86,7 +86,7 @@ echo ""
 
 # ── Summary ──
 echo "════════════════════════════════════════════════"
-echo "  Ready for transport to Mojoverse"
+echo "  Ready for transport to the air-gapped host"
 echo ""
 echo "  Archive: ../$ARCHIVE_NAME"
 echo "  Wheels:  $WHEEL_COUNT packages"

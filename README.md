@@ -1,6 +1,6 @@
 # Grid Framework — Lab Edition
 
-Configuration-driven AI agent factory for air-gapped environments. Same architecture as the home Grid Framework but stripped down for the lab: Confluence, SharePoint, and whatever else you need — just bake it.
+Configuration-driven AI agent factory for air-gapped environments. Same architecture as the full Grid Framework but stripped down for the lab: Confluence, SharePoint, and whatever else you need — just bake it.
 
 ## Quick Start
 
@@ -26,7 +26,7 @@ python main.py --config configs/confluence.yaml
 ## Architecture
 
 ```
-You ──► Gradio UI ──► Agent Loop ──► Local LLM (L4s)
+You ──► Gradio UI ──► Agent Loop ──► Local LLM (GPU)
                           │
                           ├──► Confluence API
                           ├──► SharePoint API
@@ -37,7 +37,7 @@ Every agent is a YAML config + an adapter. The framework handles the rest: UI, L
 
 ## Getting It to the Lab
 
-### From Cybertron (internet-connected)
+### From an internet-connected machine
 
 ```bash
 # Download all Python wheels for offline install
@@ -47,9 +47,9 @@ Every agent is a YAML config + an adapter. The framework handles the rest: UI, L
 ./prepare_offline.sh --docker
 ```
 
-This creates a `grid-framework-lab-YYYYMMDD.tar.gz` archive containing everything — code, wheels, configs, templates. Burn it, USB it, sneakernet it to Mojoverse.
+This creates a `grid-framework-lab-YYYYMMDD.tar.gz` archive containing everything — code, wheels, configs, templates. Burn it, USB it, sneakernet it to the air-gapped host.
 
-### On Mojoverse (air-gapped)
+### On the air-gapped host
 
 ```bash
 # Unpack
@@ -83,9 +83,9 @@ docker compose up
 
 ## LLM Setup
 
-The agents need a local LLM with an OpenAI-compatible API. Point the config at whatever you're running on the L4s.
+The agents need a local LLM with an OpenAI-compatible API. Point the config at whatever you're running on your local GPUs.
 
-### vLLM (recommended for L4s)
+### vLLM (recommended for datacenter GPUs)
 
 ```bash
 python -m vllm.entrypoints.openai.api_server \
@@ -299,11 +299,11 @@ Common lab services you might want to bake agents for:
 
 ## Design Notes
 
-This follows the Culture Ship Mind pattern from the home Grid Framework: one codebase, many personalities. The difference is the lab edition is designed for:
+This follows the Culture Ship Mind pattern from the full Grid Framework: one codebase, many personalities. The difference is the lab edition is designed for:
 
 - **Air-gapped deployment** — all dependencies bundled, no network required at install
-- **Local inference only** — no cloud LLM calls, everything stays on-prem on the L4s
-- **Enterprise services** — Confluence and SharePoint instead of TrueNAS and Home Assistant
+- **Local inference only** — no cloud LLM calls, everything stays on-prem
+- **Enterprise services** — Confluence and SharePoint instead of homelab services
 - **Self-service extensibility** — bake.py lets you spin up new agents without touching framework code
 
 The `@grid_tool` decorator is the key pattern. Any Python method with type hints becomes an LLM-callable tool automatically:
